@@ -45,7 +45,7 @@ s2 = np.shape(template)
 ressize = [s1[0]-s2[0]+1, s1[1]-s2[1]+1]
 imresult = np.zeros(ressize)
 
-imresult = cv2.matchTemplate(searchim, template, cv2.TM_CCORR_NORMED) #CV_TM_CCORR
+imresult = cv2.matchTemplate(searchim, template, cv2.TM_CCORR_NORMED) #TM_CCORR
 
 # Normalize results
 # imresult = cv2.normalize(imresult, imresult, 0, 1, cv2.NORM_MINMAX, -1)
@@ -54,5 +54,19 @@ imresult = cv2.matchTemplate(searchim, template, cv2.TM_CCORR_NORMED) #CV_TM_CCO
 plt.imshow(imresult, cmap='gray')
 plt.show()
 ```
-
 A referência: [Tutorial OpenCV.](https://docs.opencv.org/2.4/doc/tutorials/imgproc/histograms/template_matching/template_matching.html)
+
+### Comentários
+Notem que a função ```templateMatching``` além de fazer a busca, por definição, na imagem completa, permite 
+diferentes tipos de correlação. Eu usei ```TM_CCORR_NORMED```. Na documentação tem outras opções e até 
+deixei outra comentada no código.
+
+Em tempo: nós não usamos cores. Então, abrir a imagem em formato grayscale (tá comentado lá o porquê).
+
+Outra coisa, não vale a pena obviamente usar a imagem resultado toda pra busca, é perda de tempo demais. O que 
+podemos fazer é gerar slices fazendo _shallo copy_ da imagem original. Aí não gasta memória nem tempo copiando 
+bytes pra lá e pra cá internamente.
+
+**Tópico avançado**: Acho que o programa tentou usar recursos gráficos de GPU automaticamente no meu computador, 
+pois quando cometi um erro de sintaxe me mostrou um output a mais descrevendo sobre o OpenCL instalado na minha 
+máquina. Depois investigo isso.
